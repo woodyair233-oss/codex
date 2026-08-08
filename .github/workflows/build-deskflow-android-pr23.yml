@@ -1,0 +1,52 @@
+name: Build Deskflow Android PR23 APK
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Deskflow Android PR branch
+        uses: actions/checkout@v4
+        with:
+          repository: kazimurtaza/deskflow-android
+          ref: security-input-overhaul
+          path: deskflow-android
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: deskflow-android/**/*.gradle*
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 36 SDK
+        run: yes | sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Build and test
+        working-directory: deskflow-android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :client:test :app:lintDebug :app:assembleDebug
+
+      - name: Prepare APK
+        run: |
+          cp deskflow-android/app/build/outputs/apk/debug/app-debug.apk Deskflow-Android-PR23-debug.apk
+          sha256sum Deskflow-Android-PR23-debug.apk > Deskflow-Android-PR23-debug.apk.sha256
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Deskflow-Android-PR23-debug
+          path: |
+            Deskflow-Android-PR23-debug.apk
+            Deskflow-Android-PR23-debug.apk.sha256
+          if-no-files-found: error
+          retention-days: 7
