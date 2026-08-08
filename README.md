@@ -1,0 +1,3 @@
+# codex
+
+Agent work storage.
