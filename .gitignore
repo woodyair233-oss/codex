@@ -1,0 +1,8 @@
+# Patient-level data and anything derived from it never enter the repo.
+*.xlsx
+*.csv
+analysis/out/
+analysis/results/
+analysis/figures/
+analysis/report.html
+analysis/summary.json
