@@ -18,3 +18,13 @@ python3 04_report.py  out report.html
 
 Key caveat: the "性生活评分" column duplicates the "lars评分" column in 90/91 paired rows; sexual-function
 results are therefore not independent evidence.
+
+## Matched-cohort study (B1)
+
+`match_1to3.py` selects 1:3 matched no-leak controls for endoscopically salvaged leak patients
+(exact: sex, neoadjuvant RT, anastomosis stratum; calipers: anastomosis ±2 cm, age ±5 y, surgery year ±1;
+relaxation to ±8 y / ±2 y flagged). Fixed seed, cases processed in random order, balance table printed.
+
+```
+python3 match_1to3.py cases.csv controls.csv matched_sets.csv --ratio 3 --seed 2026
+```
